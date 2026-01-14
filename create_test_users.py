@@ -138,13 +138,13 @@ def create_test_users():
     return True
 
 if __name__ == "__main__":
-    print("🚀 Creating test users for Stock Prediction Platform...")
+    print("Creating test users for Stock Prediction Platform...")
     print("=" * 60)
     
     success = create_test_users()
     
     if success:
-        print("\n✨ Test users created successfully!")
-        print("🌐 Start the Flask app and login with any of the credentials above.")
+        print("\nTest users created successfully!")
+        print("Start the Flask app and login with any of the credentials above.")
     else:
-        print("\n❌ Failed to create test users. Check the error messages above.")
+        print("\nFailed to create test users. Check the error messages above.")
