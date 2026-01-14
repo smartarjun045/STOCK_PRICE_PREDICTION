@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+instance/
+logs/
+*.log
+.vscode/
+.idea/
+models/saved_models/*
+!models/saved_models/.gitkeep
+data/realtime_training/*
+!data/realtime_training/.gitkeep

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Stock Analytics Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .admin-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .admin-header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .back-button {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .admin-content {
+            padding: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 4px solid #667eea;
+        }
+
+        .stat-card h3 {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .users-table-container {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .users-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .users-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .users-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .user-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .badge-premium {
+            background: #ffd700;
+            color: #b8860b;
+        }
+
+        .badge-regular {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .password-field {
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+            font-size: 0.9em;
+            position: relative;
+        }
+
+        .password-toggle {
+            cursor: pointer;
+            color: #667eea;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+
+        .password-toggle:hover {
+            color: #764ba2;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-1px);
+        }
+
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                margin: 0;
+                border-radius: 0;
+            }
+            
+            .admin-header {
+                padding: 20px;
+            }
+            
+            .admin-header h1 {
+                font-size: 2em;
+            }
+            
+            .admin-content {
+                padding: 20px;
+            }
+            
+            .back-button {
+                position: static;
+                transform: none;
+                margin-bottom: 20px;
+            }
+            
+            .users-table {
+                font-size: 0.9em;
+            }
+            
+            .users-table th,
+            .users-table td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <a href="{{ url_for('dashboard') }}" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+            <h1><i class="fas fa-users-cog"></i> User Management</h1>
+            <p>View and manage user accounts</p>
+        </div>
+        
+        <div class="admin-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'info' if category == 'info' else 'warning' if category == 'warning' else 'success' if category == 'success' else 'danger' }}">
+                            <i class="fas fa-{{ 'info-circle' if category == 'info' else 'exclamation-triangle' if category == 'warning' else 'check-circle' if category == 'success' else 'exclamation-circle' }}"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Development Mode:</strong> This admin panel shows user credentials for testing purposes only. 
+                In production, passwords should never be displayed in plain text.
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>{{ total_users }}</h3>
+                    <p>Total Users</p>
+                </div>
+                <div class="stat-card">
+                    <h3>{{ premium_users }}</h3>
+                    <p>Premium Users</p>
+                </div>
+                <div class="stat-card">
+                    <h3>{{ recent_users }}</h3>
+                    <p>Recent (7 days)</p>
+                </div>
+                <div class="stat-card">
+                    <h3>{{ active_sessions }}</h3>
+                    <p>Active Sessions</p>
+                </div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="userSearch" placeholder="Search users by username or email...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="users-table-container">
+                <table class="users-table" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Password Hash</th>
+                            <th>Account Type</th>
+                            <th>Created Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr data-user-id="{{ user.id }}">
+                            <td><strong>#{{ user.id }}</strong></td>
+                            <td>
+                                <strong>{{ user.username }}</strong>
+                                {% if user.id == current_user_id %}
+                                    <span style="color: #28a745; font-size: 0.8em;">(Current)</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ user.email }}</td>
+                            <td>
+                                <div class="password-field">
+                                    <span class="password-text" data-user-id="{{ user.id }}" style="display: none;">
+                                        {{ user.password_hash }}
+                                    </span>
+                                    <span class="password-masked" data-user-id="{{ user.id }}">
+                                        {{ '•' * 20 }}
+                                    </span>
+                                    <span class="password-toggle" onclick="togglePassword({{ user.id }})">
+                                        <i class="fas fa-eye" id="eye-{{ user.id }}"></i> Show
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="user-badge {{ 'badge-premium' if user.is_premium else 'badge-regular' }}">
+                                    {{ 'Premium' if user.is_premium else 'Regular' }}
+                                </span>
+                            </td>
+                            <td>{{ user.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn btn-primary" onclick="editUser({{ user.id }})">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    {% if user.id != current_user_id %}
+                                    <button class="btn btn-danger" onclick="deleteUser({{ user.id }}, '{{ user.username }}')">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                    {% endif %}
+                                    <button class="btn btn-success" onclick="togglePremium({{ user.id }})">
+                                        <i class="fas fa-{{ 'star-o' if user.is_premium else 'star' }}"></i> 
+                                        {{ 'Remove Premium' if user.is_premium else 'Make Premium' }}
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 40px; color: #666;">
+                                <i class="fas fa-users" style="font-size: 3em; margin-bottom: 20px; display: block;"></i>
+                                No users found. Register some users to see them here.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password visibility toggle
+        function togglePassword(userId) {
+            const passwordText = document.querySelector(`.password-text[data-user-id="${userId}"]`);
+            const passwordMasked = document.querySelector(`.password-masked[data-user-id="${userId}"]`);
+            const eyeIcon = document.getElementById(`eye-${userId}`);
+            const toggle = eyeIcon.parentElement;
+            
+            if (passwordText.style.display === 'none') {
+                passwordText.style.display = 'inline';
+                passwordMasked.style.display = 'none';
+                eyeIcon.className = 'fas fa-eye-slash';
+                toggle.innerHTML = '<i class="fas fa-eye-slash"></i> Hide';
+            } else {
+                passwordText.style.display = 'none';
+                passwordMasked.style.display = 'inline';
+                eyeIcon.className = 'fas fa-eye';
+                toggle.innerHTML = '<i class="fas fa-eye"></i> Show';
+            }
+        }
+        
+        // Search functionality
+        document.getElementById('userSearch').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#usersTable tbody tr');
+            
+            rows.forEach(row => {
+                const username = row.cells[1]?.textContent.toLowerCase() || '';
+                const email = row.cells[2]?.textContent.toLowerCase() || '';
+                
+                if (username.includes(searchTerm) || email.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+        
+        // User actions
+        function editUser(userId) {
+            alert(`Edit user functionality would open a form for user ID: ${userId}`);
+            // In a real application, this would open an edit form
+        }
+        
+        function deleteUser(userId, username) {
+            if (confirm(`Are you sure you want to delete user "${username}"? This action cannot be undone.`)) {
+                // Make AJAX request to delete user
+                fetch(`/admin/delete-user/${userId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert('Error deleting user: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    alert('Error deleting user: ' + error);
+                });
+            }
+        }
+        
+        function togglePremium(userId) {
+            fetch(`/admin/toggle-premium/${userId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert('Error updating user: ' + data.error);
+                }
+            })
+            .catch(error => {
+                alert('Error updating user: ' + error);
+            });
+        }
+        
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Highlight current user row
+            const currentUserRow = document.querySelector('tr[data-user-id="{{ current_user_id }}"]');
+            if (currentUserRow) {
+                currentUserRow.style.background = 'rgba(102, 126, 234, 0.05)';
+                currentUserRow.style.border = '2px solid rgba(102, 126, 234, 0.2)';
+            }
+        });
+    </script>
+</body>
+</html>

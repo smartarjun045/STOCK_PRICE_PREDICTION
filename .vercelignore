@@ -1,0 +1,45 @@
+# Development files
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv
+venv/
+env/
+
+# Local database
+*.db
+instance/
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+*.md
+!README.md
+
+# Test files
+test_*.py
+
+# Models (too large for serverless)
+models/saved_models/
+data/
+
+# Original app files
+app.py
+main.py
+requirements.txt
+config/
+utils/
